@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nithin Krishna R | ECE Portfolio</title>
+<meta name="description" content="Portfolio of Nithin Krishna R, Electronics and Communication Engineering student.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--text:#e8edf7;--muted:#a3b0c9;--cyan:#5fd4ff;--amber:#ffc46b;--glass:rgba(255,255,255,.05);--line:rgba(160,190,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:break-word}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(95,212,255,.13),transparent 65%);pointer-events:none;opacity:0}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.25}
+a{color:var(--cyan)}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,16,32,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:22px;overflow-x:auto;max-width:880px;margin:auto;padding:14px 20px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+main,footer{max-width:880px;margin:auto;padding:0 20px;position:relative}
+header{padding:72px 0 40px}
+h1{font-size:clamp(2.5rem,10vw,4.5rem)}
+header p{color:var(--muted);font-size:1.1rem;margin-top:10px;max-width:34em}
+svg{display:block;width:100%;height:70px;margin-top:32px;fill:none;stroke-width:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btns a{padding:10px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.btns a:first-child{background:var(--cyan);color:var(--bg);font-weight:600}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin-bottom:20px}
+h3{font-size:1.1rem}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;backdrop-filter:blur(10px)}
+.meta{color:var(--amber);font-size:.9rem;margin:4px 0 10px}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid .card{margin:0}
+.grid p{color:var(--muted);margin-top:8px}
+footer{padding-top:24px;padding-bottom:32px;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#glow{display:none}}
+
+/* cinematic layer */
+:root{--bg:#04060d}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#grain{position:fixed;inset:-50%;pointer-events:none;z-index:8;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 55%,rgba(0,0,0,.75))}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--amber));z-index:9}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;pointer-events:none;animation:out .8s 2.2s forwards}
+#intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:50%;background:#000;animation:open .9s 2.1s cubic-bezier(.7,0,.2,1) forwards}
+#intro::before{top:0;--to:-100%}#intro::after{bottom:0;--to:100%}
+#intro span{position:relative;z-index:1;padding:0 20px;font:600 clamp(1.6rem,7vw,3.5rem) "Chakra Petch",sans-serif;animation:title 2.2s forwards}
+@keyframes title{0%{opacity:0;letter-spacing:.4em;filter:blur(14px)}45%,80%{opacity:1;filter:none}100%{opacity:0;letter-spacing:.02em;transform:scale(1.15)}}
+@keyframes open{to{transform:translateY(var(--to))}}
+@keyframes out{to{visibility:hidden}}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;perspective:800px}
+h1{font-size:clamp(3.2rem,15vw,7.5rem);line-height:1;background:linear-gradient(100deg,#fff 30%,var(--cyan) 45%,var(--amber) 55%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.4s 2.4s both,shine 6s linear infinite}
+header p,header .btns,header svg{animation:rise 1.2s 2.8s both}
+#wave{stroke-dasharray:14 6;filter:drop-shadow(0 0 6px var(--cyan));animation:flow 1s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(-35deg);filter:blur(10px)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+h2{font-size:clamp(2rem,8vw,3.2rem);text-shadow:0 0 30px rgba(95,212,255,.45)}
+.hide{opacity:0;transform:translateY(70px) scale(.94);filter:blur(8px)}
+.card,#certificates li,h2{transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 40px rgba(95,212,255,.22)}
+@media(prefers-reduced-motion:reduce){#intro,#grain{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div id="grain" aria-hidden="true"></div><div id="bar"></div>
+<div id="intro" aria-hidden="true"><span>Nithin Krishna R</span></div>
+<div id="glow" aria-hidden="true"></div>
+<nav aria-label="Sections"><div>
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</div></nav>
+<main>
+<header>
+<h1>Nithin Krishna R</h1>
+<p>B.Tech Electronics and Communication Engineering student at Sree Narayana Gurukulam College of Engineering.</p>
+<svg viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path id="wave" stroke="#5fd4ff"/></svg>
+<div class="btns"><a href="#projects">View projects</a><a href="#contact">Contact me</a></div>
+</header>
+
+<section id="about">
+<h2>About</h2>
+<p>I am a 3rd year ECE student in Kerala. My work includes a Python system that decodes DTMF keypad tones using FFT analysis, and a system study for the TripMate project during my internship at Edzumo. My skills span signal processing, generative AI, cybersecurity and system analysis.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+<div class="card"><h3>Programming and tools</h3><p>Python, NumPy, SciPy, Matplotlib, Tkinter, Signal Processing (FFT)</p></div>
+<div class="card"><h3>AI and machine learning</h3><p>AI Agents, AI Agent Evaluation, Quality Calibration, Generative AI, Prompt Engineering, LLMs, AI Workflows, ChatGPT</p></div>
+<div class="card"><h3>Engineering and software</h3><p>Forward Deployed Engineering (FDE), Software Deployment, System Study &amp; Analysis, VLSI &amp; Embedded Systems Overview, UI/UX Design, Wireframing, Problem Solving</p></div>
+<div class="card"><h3>Cybersecurity</h3><p>Network Security, Information Security, Phishing Defense Essentials, Threat Awareness</p></div>
+<div class="card"><h3>Leadership and soft skills</h3><p>Event Coordination, Student Engagement, Team Management, Communication, Technical Research</p></div>
+</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<article class="card">
+<h3>System Study Intern, Edzumo Pvt. Ltd.</h3>
+<p class="meta">Jan. 2025 – Apr. 2025, Trivandrum, Kerala</p>
+<ul>
+<li>Conducted a comprehensive system study for the TripMate project, analyzing system architecture and practical implementation strategies.</li>
+<li>Collaborated on application development concepts, design thinking, and market positioning to improve user adoption and scalability.</li>
+<li>Produced project documentation and technical research supporting real-world application deployment.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Campus Coordinator, SkillFlow Learning</h3>
+<p class="meta">Nov. 2026, Remote / Campus</p>
+<ul>
+<li>Coordinated campus initiatives, student engagement, and communication efforts to drive participation and align with organizational goals.</li>
+<li>Demonstrated leadership, team management, and organizational skills throughout tenure.</li>
+</ul>
+</article>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<article class="card">
+<h3>DTMF Tone Detection &amp; Decoding System</h3>
+<p class="meta">Python, NumPy, SciPy, Matplotlib, Tkinter, FFT</p>
+<ul>
+<li>Developed a software-only Python system to generate, analyze, and decode DTMF telephone keypad tones using FFT-based frequency analysis.</li>
+<li>Built an interactive Tkinter GUI with live audio playback, real-time frequency spectrum visualization, and bilingual (English/Malayalam) IVR-style output.</li>
+<li>Implemented decoding of both synthetic noisy signals and real recorded .wav files, verified across all standard keypad digits (0–9, *, #).</li>
+</ul>
+</article>
+<article class="card">
+<h3>TripMate: System Study &amp; Architecture</h3>
+<p class="meta">System Analysis, Documentation, Strategy. Feb. 2025</p>
+<ul>
+<li>Evaluated end-to-end system requirements, architecture, and real-world deployment strategies for a scalable travel/trip application.</li>
+<li>Formulated insights on feature differentiation and market positioning to drive user adoption.</li>
+</ul>
+</article>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<article class="card"><h3>B.Tech, Electronics and Communication Engineering</h3><p class="meta">Sept. 2024 – Present (3rd Year)</p><p>Sree Narayana Gurukulam College of Engineering (SNGCE), Kadayirippu, Kerala</p></article>
+<article class="card"><h3>Higher Secondary (+2), Kerala HSE (Bio Science)</h3><p class="meta">Passed 2024, 85%</p><p>Bharatha Matha Higher Secondary School, Chandranagar, Palakkad</p></article>
+<article class="card"><h3>SSLC (10th), Kerala HSE</h3><p class="meta">Passed 2022</p><p>Bharatha Matha Higher Secondary School, Chandranagar, Palakkad</p></article>
+</section>
+
+<section id="certificates">
+<h2>Certificates</h2>
+<ul>
+<li>Introduction to Agents, Mercor (Oct. 2026)</li>
+<li>Introduction to Generative AI Studio, Simplilearn, powered by Google Cloud (June 2025)</li>
+<li>Introduction to Artificial Intelligence, Simplilearn (June 2025)</li>
+<li>Website UI/UX Designing using ChatGPT, Simplilearn (June 2025)</li>
+<li>3-Week Online Course on AI Tools, ACM Kollam Professional Chapter (June 2025)</li>
+<li>6-Day Online Certification Course on Cyber Security, ACM Kollam Professional Chapter (Apr. 2025)</li>
+<li>Deloitte Australia Technology Job Simulation</li>
+<li>Johnson &amp; Johnson Robotics and Controls Job Simulation</li>
+<li>Additional courses: Prompt Engineering; Semiconductors (VLSI &amp; Embedded Systems Overview); Phishing Defense Essentials</li>
+</ul>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="btns">
+<a href="mailto:nithinkrishna9a@gmail.com">nithinkrishna9a@gmail.com</a>
+<a href="https://www.linkedin.com/in/nithin-krishna-r-a6a3732a1" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/Nithinkrishna-cloud" target="_blank" rel="noopener">GitHub</a>
+</div>
+</section>
+</main>
+<footer>© Nithin Krishna R</footer>
+<script>
+// Hero wave: two summed sine tones, like a DTMF signal
+let d="";
+for(let x=0;x<=800;x+=2)d+=(x?"L":"M")+x+" "+(35+15*Math.sin(x/9)+15*Math.sin(x/5.2)).toFixed(1);
+document.getElementById("wave").setAttribute("d",d);
+// Cursor glow (mouse only)
+const glow=document.getElementById("glow");
+addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  glow.style.opacity=1;
+  glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+});
+
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// 3D starfield, drawn at full device resolution
+const c=document.getElementById("stars"),g=c.getContext("2d");
+let W,H,boost=0,lastY=scrollY;
+const size=()=>{const r=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};
+size();addEventListener("resize",()=>{size();if(calm)draw()});
+const stars=Array.from({length:260},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+function draw(){
+  g.clearRect(0,0,W,H);
+  for(const s of stars){
+    const speed=.0015+boost;s.z-=speed;if(s.z<=.02)s.z=1;
+    const x=W/2+s.x/s.z*W/2,y=H/2+s.y/s.z*H/2,o=1-s.z;
+    g.strokeStyle=`rgba(170,220,255,${o})`;g.lineWidth=o*2;g.lineCap="round";
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+(x-W/2)*boost*4+.1,y+(y-H/2)*boost*4);g.stroke();
+  }
+  boost*=.92;
+  if(!calm)requestAnimationFrame(draw);
+}
+draw();
+// warp speed + progress bar on scroll
+addEventListener("scroll",()=>{
+  if(!calm)boost=Math.min(.03,boost+Math.abs(scrollY-lastY)/6000);
+  lastY=scrollY;
+  document.getElementById("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;
+},{passive:true});
+// scroll reveals
+if(!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("hide");io.unobserve(e.target)}}));
+  document.querySelectorAll("h2,.card,#certificates li").forEach(el=>{el.classList.add("hide");io.observe(el)});
+}
+// 3D tilt on mouse
+document.querySelectorAll(".card").forEach(k=>{
+  k.addEventListener("pointermove",e=>{if(calm||e.pointerType!=="mouse")return;const b=k.getBoundingClientRect();
+    k.style.transform=`perspective(900px) rotateY(${((e.clientX-b.left)/b.width-.5)*7}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*7}deg)`});
+  k.addEventListener("pointerleave",()=>k.style.transform="");
+});
+</script>
+</body>
+</html>
